@@ -1,0 +1,17 @@
+# Root config for the phone-only workflow: the project lives inside life-exe-source.zip.
+[build]
+  command = "(unzip -q -o life-exe-source.zip -d app || python3 -m zipfile -e life-exe-source.zip app) && cd app && npm install --no-audit --no-fund && npm run build"
+  publish = "app/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
